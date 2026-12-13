@@ -24,8 +24,11 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Install newman + junit 报告插件
-        run: npm install -g newman newman-reporter-junit
+      - name: Install newman
+        run: npm install -g newman
+
+      - name: Create reports folder
+        run: mkdir -p reports
 
       - name: Run test 输出 xml
         run: newman run grade.json -r junit --reporter-junit-export reports/newman.xml
