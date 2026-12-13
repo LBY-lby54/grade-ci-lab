@@ -37,6 +37,9 @@ jobs:
             sleep 1
           done
 
+      - name: Install newman
+        run: npm install -g newman
+
       - name: Run npm test:api
         run: newman run grade.json -r xml --reporter-xml-export newman.xml
 
