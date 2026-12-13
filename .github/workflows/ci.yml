@@ -40,15 +40,5 @@ jobs:
       - name: Install newman
         run: npm install -g newman
 
-      - name: Install xml reporter
-        run: npm install -g newman-reporter-xml
-
       - name: Run newman test
-        run: newman run grade.json -r xml --reporter-xml-export newman.xml
-
-      - name: Upload xml report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: newman-report
-          path: newman.xml
+        run: newman run grade.json
