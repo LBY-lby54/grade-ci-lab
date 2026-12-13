@@ -23,7 +23,6 @@ jobs:
       run: npm install
 
     - name: Start server in background
-      # ⚠️ 注意：这里假设你的服务用 npm start 启动。如果是别的（比如 node src/index.js），请修改这一行
       run: |
         npm start &
         sleep 5
@@ -37,18 +36,18 @@ jobs:
         done
 
     - name: Install newman
-      run: npm install -g newman newman-reporter-junit
+      # ✅ 只安装 newman 核心包，它已经内置了 junit 报告器
+      run: npm install -g newman
 
     - name: Create reports folder
       run: mkdir -p reports
 
     - name: Run test 输出 xml
       run: |
-        # 使用 -r cli,junit 在终端打印结果，并生成 xml
+        # 使用 Newman 内置的 junit 报告器生成 XML
         newman run grade.json -r cli,junit --reporter-junit-export reports/newman.xml
 
     - name: Upload newman-report
-      # 作业要求：使用 always() 条件，无论测试成功失败都上传
       if: always()
       uses: actions/upload-artifact@v4
       with:
@@ -56,17 +55,13 @@ jobs:
         path: reports/newman.xml
 
     - name: Deliver tested application
-      # 作业要求：仅当 push 到 main 分支且所有步骤成功时运行
       if: success() && github.ref == 'refs/heads/main'
       run: |
-        # 使用 GitHub 提供的 SHA 创建文件夹
         mkdir -p grade-api-${{ github.sha }}
-        # 复制你刚刚上传的 dist 文件夹里的内容
         cp dist/grade.cjs grade-api-${{ github.sha }}/
         cp dist/revision.txt grade-api-${{ github.sha }}/
 
     - name: Upload application package
-      # 作业要求：仅当成功时生成该应用包
       if: success() && github.ref == 'refs/heads/main'
       uses: actions/upload-artifact@v4
       with:
