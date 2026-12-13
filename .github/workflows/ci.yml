@@ -36,7 +36,6 @@ jobs:
         done
 
     - name: Install newman
-      # ✅ 只安装 newman 核心包，它已经内置了 junit 报告器
       run: npm install -g newman
 
     - name: Create reports folder
@@ -44,8 +43,14 @@ jobs:
 
     - name: Run test 输出 xml
       run: |
-        # 使用 Newman 内置的 junit 报告器生成 XML
-        newman run grade.json -r cli,junit --reporter-junit-export reports/newman.xml
+        # ✅ 注意这里：加了 --env-var 参数，强制把 baseUrl 设为你云端启动的服务地址
+        # 如果你 Postman 里的变量叫 {{baseurl}} (全小写)，就按下面这样写；
+        # 如果是 {{baseUrl}} (驼峰)，请把 --env-var 里的名字也改成 baseUrl
+        newman run grade.json \
+          --env-var "baseurl=http://127.0.0.1:3000" \
+          --env-var "baseUrl=http://127.0.0.1:3000" \
+          -r cli,junit \
+          --reporter-junit-export reports/newman.xml
 
     - name: Upload newman-report
       if: always()
