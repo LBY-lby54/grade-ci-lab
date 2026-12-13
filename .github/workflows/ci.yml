@@ -37,8 +37,8 @@ jobs:
             sleep 1
           done
 
-      - name: Run npm test
-        run: npm run test
+      - name: Run npm test:api
+        run: npm run test:api
 
       - name: Upload newman-report
         if: always()
