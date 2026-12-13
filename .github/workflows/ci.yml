@@ -28,14 +28,14 @@ jobs:
         run: npm install -g newman newman-reporter-junit
 
       - name: Run test 输出 xml
-        run: newman run grade.json -r junit --reporter-junit-export newman-report.xml
+        run: newman run grade.json -r junit --reporter-junit-export reports/newman.xml
 
       - name: Save Newman report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: newman-report
-          path: newman-report.xml
+          path: reports/newman.xml
 
       - name: Deliver tested application
         if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
